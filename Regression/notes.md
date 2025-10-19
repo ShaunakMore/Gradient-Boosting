@@ -83,7 +83,7 @@ For example - Linear Regression has a linear function to try and fit a line acro
 ## Algorithm of Gradient Boosting (Regression)
 
 ### **Step 1 :**  
-  - Initialize $f_0$ as $$ f_0 = \arg\min_{\lambda} \sum_{i=1}^{n} \text{Loss}(y_i, \lambda)$$ $\arg\min_{\lambda}$ means the value of lambda for which $\sum_{i=1}^{n} \text{Loss}(y_i,\lambda)$ value is minimum. We can get this by just differentiating formula of $f_0$ with respect to $\lambda$.  
+  - Initialize $f_0$ as $$f_0 = \arg\min_{\lambda} \sum_{i=1}^{n} \text{Loss}(y_i, \lambda)$$ $\arg\min_{\lambda}$ means the value of lambda for which $\sum_{i=1}^{n} \text{Loss}(y_i,\lambda)$ value is minimum. We can get this by just differentiating formula of $f_0$ with respect to $\lambda$.  
   When we do this we get the value of lambda as the mean of all the values of y (only when loss is least squared error loss). Hence when we take the loss as least squared error we take $f_0$ i.e. the first function for gradient boosting as mean.  
   **Note** - *When the loss function is something other than Mean Squared Error then the value of $f_0$ will be different and not mean* 
 
@@ -104,13 +104,13 @@ For example - Linear Regression has a linear function to try and fit a line acro
           Additionally, the output of a leaf node of a decision tree will be the mean of all the data points in the terminal region to which the leaf node belongs to.
 
     3. Now we will calulate $\gamma$ for each terminal region. The output value of the decision tree is not the output of gradient boosting. The output of gradient boosting is $\gamma$. So,  
-    For each $j$ = 1,2,...,$J_m$ where j is the terminal region, compute $$ \gamma_{jm} = \arg\min_{\lambda} \sum_{x_i \in R_{jm}} L(y_i,f_{m-1}(x_i)+\gamma)$$ 
-    So for the first decision tree $m=1$ and for terminal region number 1 $j=1$ so this becomes $$ \gamma_{11} = \arg\min_{\lambda} \sum_{x_i \in R_{11}} L(y_i,f_{0}(x_i)+\gamma)$$
-    So consider a dataset with 3 rows and if we make a decision tree with max depth 1 for this dataset it will generate 2 terminal regions. In terminal region $R_1$ we have 1 datapoint and in terminal region $R_2$ we have 2 datapoints. So evaluate the value of $\gamma_{11}$ with this dataset in consideration. Since $R_1$ only has one datapoint we remove the summation sign as $x_i$, which is all the datapoint in a region $R$ is equal to 1. The formula now becomes- $$ \gamma_{11} = \arg\min_{\lambda} \frac{1}{2} L(y_i,f_{0}(x_i)+\gamma)^2$$  
+    For each $j$ = 1,2,..., $J_m$ where j is the terminal region, compute $$\gamma_{jm} = \arg\min_{\lambda} \sum_{x_i \in R_{jm}} L(y_i,f_{m-1}(x_i)+\gamma)$$ 
+    So for the first decision tree $m=1$ and for terminal region number 1 $j=1$ so this becomes $$\gamma_{11} = \arg\min_{\lambda} \sum_{x_i \in R_{11}} L(y_i,f_{0}(x_i)+\gamma)$$
+    So consider a dataset with 3 rows and if we make a decision tree with max depth 1 for this dataset it will generate 2 terminal regions. In terminal region $R_1$ we have 1 datapoint and in terminal region $R_2$ we have 2 datapoints. So evaluate the value of $\gamma_{11}$ with this dataset in consideration. Since $R_1$ only has one datapoint we remove the summation sign as $x_i$, which is all the datapoint in a region $R$ is equal to 1. The formula now becomes- $$\gamma_{11} = \arg\min_{\lambda} \frac{1}{2} L(y_i,f_{0}(x_i)+\gamma)^2$$  
     Now we differentiate with respect to $\gamma$ to get the least possible value of $\gamma$ i.e. argmin. The formula then evaluates to $$\gamma = y_i - f_0(x) - \gamma$$  
     When we solve this and get the value of $\gamma$ for both terminal regions, it turns out that the final answer is similar to the output of the decision tree. Hence, we conclude that when the loss function is MSE (Mean Squared Error) the value of $\gamma$ is nothing but the output of the decision trees. **Note - Only when the loss function is MSE.**
     
-    4. Update $f_m = f_{m-1}(x) + \text{Output of decision tree 1}$. So for m=1,  $$f_1 = f_{0}(x) + \text{Output of decision tree}$$  
+    5. Update $f_m = f_{m-1}(x) + \text{Output of decision tree 1}$. So for m=1,  $$f_1 = f_{0}(x) + \text{Output of decision tree}$$  
         For m=2, $$f_2 = f_{1}(x) + \text{Output of decision tree 2} = f_0(x) + \text{Output of decision tree 1} + \text{Output of decision tree 2}$$ and so on
 ### **Step 3:**
   Output $f_m(x)$
